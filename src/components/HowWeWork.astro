@@ -1,0 +1,457 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+
+const howWeWork = site.howWeWork;
+
+// Ruta base para GitHub Pages (siempre termina en "/")
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const img = (file: string) => `${base}images/${file}`;
+
+const visualConfig = [
+  { icon: 'lucide:monitor-play', image: img('01-gestion-academica.png'), imageAlt: 'Gestión académica universitaria con SpiraGrados' },
+  { icon: 'lucide:file-check-2', image: img('02-diploma-y-graduacion.png'), imageAlt: 'Diplomas y graduación universitaria' },
+  { icon: 'lucide:graduation-cap', image: img('03-verificacion-digital.png'), imageAlt: 'Verificación digital de documentos académicos' },
+  { icon: 'lucide:headset', image: img('04-soporte-universitario.png'), imageAlt: 'Acompañamiento y soporte universitario' }
+];
+
+const steps = howWeWork.steps.map((step, index) => ({
+  ...step,
+  number: `0${index + 1}`,
+  ...visualConfig[index]
+}));
+---
+
+<section id={howWeWork.id} class="how-section" data-how-section aria-labelledby="how-titulo">
+
+  <div class="how-background" aria-hidden="true">
+    <div class="how-dots bg-dots"></div>
+    <div class="ambient-light light-one"></div>
+    <div class="ambient-light light-two"></div>
+  </div>
+
+  <div class="how-container">
+
+    <header class="how-header" data-reveal>
+      <div class="section-eyebrow">
+        <span class="eyebrow-indicator" aria-hidden="true"><span></span></span>
+        CÓMO TRABAJAMOS CON SU UNIVERSIDAD
+      </div>
+      <h2 id="how-titulo" class="how-title">
+        Estamos a su lado
+        <span class="heading-gradient">en cada etapa del proceso</span>
+      </h2>
+    </header>
+
+    <div class="process-wrapper">
+
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-progress"></div>
+        <div class="timeline-pulse"></div>
+      </div>
+
+      <div class="process-grid">
+        {steps.map((step, index) => (
+          <article
+            class="process-card"
+            style={`--card-delay: ${index * 140}ms`}
+            aria-labelledby={`how-step-${index + 1}`}
+            data-reveal
+          >
+            <div class="step-number" aria-hidden="true"><span>{step.number}</span></div>
+
+            <div class="card-inner">
+              <div class="process-image">
+                <img src={step.image} alt={step.imageAlt} loading="lazy" decoding="async" width="800" height="500" />
+              </div>
+
+              <div class="card-content">
+                <div class="icon-container icon-gradient" aria-hidden="true">
+                  <Icon name={step.icon} aria-hidden="true" />
+                </div>
+                <h3 id={`how-step-${index + 1}`} class="step-title">{step.title}</h3>
+                <p class="step-description">{step.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="trust-panel" data-reveal>
+      <div class="trust-icon icon-gradient" aria-hidden="true">
+        <Icon name="lucide:handshake" aria-hidden="true" />
+      </div>
+      <div class="trust-text">
+        <span class="trust-label">COMPROMISO Y CONFIANZA</span>
+        <h3>Su universidad cuenta con un aliado.</h3>
+        <p>Tecnología, acompañamiento y soporte para una gestión académica más eficiente.</p>
+      </div>
+      <a href={site.contact.demoHref} class="trust-button glow-brand">
+        Solicitar demostración gratuita
+        <Icon name="lucide:arrow-right" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="bottom-message" data-reveal>
+      <div class="bottom-item">
+        <Icon name="lucide:shield-check" aria-hidden="true" />
+        <span>Gestión segura</span>
+      </div>
+      <div class="bottom-item">
+        <Icon name="lucide:users" aria-hidden="true" />
+        <span>Acompañamiento cercano</span>
+      </div>
+      <div class="bottom-item">
+        <Icon name="lucide:graduation-cap" aria-hidden="true" />
+        <span>Experiencia académica</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ===== Sección clara (colores de global.css) ===== */
+.how-section {
+  --fondo: var(--color-bg);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 96px 0;
+  background: var(--fondo);
+  color: var(--color-ink);
+}
+.how-container { width: min(1280px, calc(100% - 64px)); margin-inline: auto; }
+.how-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.how-dots { position: absolute; inset: 0; }
+
+.ambient-light { position: absolute; width: 560px; height: 560px; border-radius: 50%; }
+.light-one { top: -220px; left: -190px; background: radial-gradient(circle, rgb(11 110 218 / .16), transparent 68%); }
+.light-two { right: -220px; bottom: -180px; background: radial-gradient(circle, rgb(79 70 229 / .16), transparent 68%); }
+.how-section[data-motion="full"] .ambient-light { animation: ambientFloat 17s ease-in-out infinite alternate; }
+.how-section[data-motion="full"] .light-two { animation-delay: -7s; }
+.how-section:not(.is-live) .ambient-light { animation-play-state: paused; }
+@keyframes ambientFloat {
+  50% { transform: translate3d(20px, 25px, 0) scale(1.07); }
+  100% { transform: translate3d(-20px, 40px, 0) scale(.96); }
+}
+
+/* ===== Encabezado ===== */
+.how-header { max-width: 850px; margin: 0 auto 56px; text-align: center; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--color-brand); font-size: 12px; font-weight: 800; letter-spacing: .16em;
+}
+.eyebrow-indicator { position: relative; flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--color-brand); }
+.eyebrow-indicator span { position: absolute; inset: -5px; border: 1px solid var(--color-brand); border-radius: 50%; opacity: 0; }
+.how-section[data-motion="full"] .eyebrow-indicator span { animation: indicatorPulse 2s ease-out infinite; }
+.how-section:not(.is-live) .eyebrow-indicator span { animation-play-state: paused; }
+@keyframes indicatorPulse {
+  0% { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.how-title { margin-top: 14px; font-size: clamp(32px, 4.2vw, 50px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; }
+.heading-gradient {
+  display: block;
+  background: linear-gradient(100deg, var(--color-brand), var(--color-grados));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ===== Línea del proceso ===== */
+.process-wrapper { position: relative; }
+.timeline-track {
+  position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 3px;
+  overflow: hidden; border-radius: 9px; background: #d6e3fb;
+}
+.timeline-progress {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-grados));
+  transform: scaleX(0); transform-origin: left center;
+}
+.how-section.is-active .timeline-progress { transform: scaleX(1); }
+.how-section[data-motion="lite"] .timeline-progress { transition: transform .9s ease-out; }
+.how-section[data-motion="full"] .timeline-progress { transition: transform 2s cubic-bezier(.16,1,.3,1); }
+.timeline-pulse {
+  display: none; position: absolute; top: -3px; left: 0; width: 40px; height: 9px;
+  background: radial-gradient(ellipse, #fff, transparent 70%); opacity: 0;
+}
+.how-section[data-motion="full"] .timeline-pulse { display: block; }
+.how-section[data-motion="full"].is-active .timeline-pulse { animation: timelineTravel 2.1s ease-out forwards; }
+@keyframes timelineTravel {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(var(--track-w, 900px)); opacity: 0; }
+}
+
+/* ===== Tarjetas ===== */
+.process-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.process-card { display: flex; min-width: 0; flex-direction: column; align-items: center; }
+.step-number {
+  position: relative; display: grid; width: 58px; height: 58px; flex-shrink: 0; place-items: center;
+  margin-bottom: 22px; border: 2px solid var(--color-grados); border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 7px var(--fondo);
+  color: var(--color-grados-dark); font-family: var(--font-display); font-size: 20px; font-weight: 800;
+}
+.card-inner {
+  display: flex; width: 100%; flex: 1; flex-direction: column; padding: 10px;
+  border: 1px solid #dbe6fb; border-radius: 24px; background: #fff;
+  box-shadow: 0 22px 44px -28px rgb(14 30 61 / .35);
+  transition: transform .5s cubic-bezier(.16,1,.3,1), border-color .4s ease, box-shadow .4s ease;
+}
+.process-image { height: 180px; overflow: hidden; border-radius: 16px; background: var(--color-grados-soft); }
+.process-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.card-content { position: relative; padding: 0 14px 20px; text-align: center; }
+.icon-container {
+  position: relative; display: grid; width: 54px; height: 54px; place-items: center;
+  margin: -27px auto 16px; border: 4px solid #fff; border-radius: 17px; color: #fff;
+  transition: transform .45s ease;
+}
+.icon-container svg { width: 23px; height: 23px; }
+.step-title { color: var(--color-navy); font-size: 21px; font-weight: 800; line-height: 1.25; }
+.step-description { margin-top: 12px; color: var(--color-muted); font-size: 14.5px; line-height: 1.75; }
+
+@media (hover: hover) and (pointer: fine) {
+  .process-card:hover .card-inner {
+    transform: translateY(-9px);
+    border-color: rgb(79 70 229 / .45);
+    box-shadow: 0 30px 50px -24px rgb(79 70 229 / .45);
+  }
+  .process-card:hover .process-image img { transform: scale(1.065); }
+  .process-card:hover .icon-container { transform: translateY(-4px) scale(1.06); }
+  .trust-button:hover { transform: translateY(-3px); }
+}
+
+/* ===== Panel de confianza ===== */
+.trust-panel {
+  display: flex; max-width: 1050px; align-items: center; gap: 26px;
+  margin: 64px auto 0; padding: 30px 34px; border: 1px solid #c7d2fe; border-radius: 26px;
+  background: linear-gradient(110deg, #fff, var(--color-grados-soft));
+}
+.trust-icon { display: grid; flex: 0 0 64px; height: 64px; place-items: center; border-radius: 18px; color: #fff; }
+.trust-icon svg { width: 30px; height: 30px; }
+.trust-text { flex: 1; }
+.trust-label { color: var(--color-grados); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.trust-text h3 { margin-top: 6px; font-size: 23px; font-weight: 800; }
+.trust-text p { margin-top: 6px; color: var(--color-muted); font-size: 14.5px; line-height: 1.7; }
+.trust-button {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 22px; border-radius: 12px;
+  background: linear-gradient(100deg, var(--color-brand), var(--color-grados));
+  color: #fff; font-size: 14px; font-weight: 800; transition: transform .35s ease;
+}
+.trust-button svg { width: 17px; height: 17px; }
+
+.bottom-message { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 32px; margin-top: 36px; }
+.bottom-item { display: inline-flex; align-items: center; gap: 9px; color: var(--color-muted); font-size: 13.5px; font-weight: 600; }
+.bottom-item svg { width: 18px; height: 18px; color: var(--color-brand); }
+
+/* ===== Entrada al hacer scroll ===== */
+.how-section[data-motion="lite"].motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .5s ease, transform .55s ease-out;
+  transition-delay: var(--card-delay, 0ms);
+}
+.how-section[data-motion="lite"].motion-ready .process-card { transition-delay: calc(var(--card-delay, 0ms) / 2); }
+
+.how-section[data-motion="full"].motion-ready [data-reveal] {
+  opacity: 0;
+  filter: blur(7px);
+  transition: opacity 850ms ease, transform 1000ms cubic-bezier(.16,1,.3,1), filter 850ms ease;
+  will-change: opacity, transform, filter;
+}
+.how-section[data-motion="full"].motion-ready .how-header { transform: translate3d(0,-40px,0); }
+.how-section[data-motion="full"].motion-ready .process-card {
+  transform: translate3d(0,-55px,0) scale(.97);
+  transition-delay: var(--card-delay, 0ms);
+}
+.how-section[data-motion="full"].motion-ready .trust-panel,
+.how-section[data-motion="full"].motion-ready .bottom-message { transform: translate3d(0,-35px,0); }
+
+.how-section.motion-ready [data-reveal].is-visible { opacity: 1; filter: none; transform: translate3d(0,0,0) scale(1); }
+
+.how-section[data-motion="full"].motion-ready .process-card.is-visible .step-number {
+  animation: numberEntrance .7s cubic-bezier(.16,1,.3,1) both;
+  animation-delay: calc(var(--card-delay, 0ms) + 200ms);
+}
+@keyframes numberEntrance {
+  0% { opacity: .5; transform: scale(.75); }
+  70% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Tablets y móviles ===== */
+@media (max-width: 1100px) {
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 22px; }
+  .timeline-track { display: none; }
+  .process-image { height: 220px; }
+  .trust-panel { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .how-section { padding: 68px 0; }
+  .how-container { width: calc(100% - 32px); }
+  .how-header { margin-bottom: 40px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .process-grid { grid-template-columns: minmax(0, 1fr); }
+  .process-image { height: 200px; }
+  .trust-panel { margin-top: 48px; padding: 24px 20px; }
+  .trust-button { width: 100%; }
+}
+
+/* ===== Sin movimiento ===== */
+.how-section[data-motion="off"] *,
+.how-section[data-motion="off"] *::before,
+.how-section[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+.how-section[data-motion="off"] [data-reveal] { opacity: 1 !important; filter: none !important; transform: none !important; }
+.how-section[data-motion="off"] .timeline-progress { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .how-section *,
+  .how-section *::before,
+  .how-section *::after { animation: none !important; transition: none !important; }
+  .how-section [data-reveal] { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .timeline-progress { transform: scaleX(1); }
+}
+</style>
+
+<script>
+type Level = 'full' | 'lite' | 'off';
+
+/* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+function detectLevel(): Level {
+  const fromRoot = document.documentElement.dataset.motion as Level | undefined;
+  if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean };
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!nav.connection?.saveData;
+  const small = matchMedia('(max-width: 1024px)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = nav.deviceMemory || 4;
+
+  if (reduce || saveData) return 'off';
+  if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+  return 'full';
+}
+
+/* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
+function watchPerformance(section: HTMLElement) {
+  if (section.dataset.motion !== 'full') return;
+
+  let frames = 0;
+  let last = 0;
+  let total = 0;
+
+  const tick = (now: number) => {
+    if (last) {
+      total += now - last;
+      frames++;
+    }
+    last = now;
+
+    if (frames < 24) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    if (total / frames > 34) section.dataset.motion = 'lite';
+  };
+
+  requestAnimationFrame(tick);
+}
+
+const initHowSection = () => {
+  document.querySelectorAll<HTMLElement>('[data-how-section]').forEach((el) => {
+    if (el.dataset.initialized === 'true') return;
+    el.dataset.initialized = 'true';
+
+    const level = detectLevel();
+    el.dataset.motion = level;
+
+    const elements = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+    /* Ancho de la línea, para el destello viajero (solo PC) */
+    const track = el.querySelector<HTMLElement>('.timeline-track');
+    const setTrackWidth = () => {
+      if (track) el.style.setProperty('--track-w', `${track.offsetWidth}px`);
+    };
+    setTrackWidth();
+    window.addEventListener('resize', setTrackWidth, { passive: true });
+
+    if (level === 'off' || !('IntersectionObserver' in window)) {
+      el.classList.add('is-active', 'is-live');
+      elements.forEach((e) => e.classList.add('is-visible'));
+      return;
+    }
+
+    el.classList.add('motion-ready');
+
+    const repeat = level === 'full';
+    let perfChecked = false;
+
+    /* Entrada al hacer scroll */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const target = entry.target as HTMLElement;
+
+          if (entry.isIntersecting) {
+            target.classList.add('is-visible');
+
+            if (target.classList.contains('how-header') || target.classList.contains('process-card')) {
+              el.classList.add('is-active');
+            }
+
+            if (!repeat) observer.unobserve(target);
+          } else if (repeat) {
+            target.classList.remove('is-visible');
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
+    );
+
+    elements.forEach((e) => observer.observe(e));
+
+    /* Pausa de animaciones infinitas fuera de pantalla */
+    const liveObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        el.classList.toggle('is-live', visible);
+
+        if (visible && !perfChecked) {
+          perfChecked = true;
+          watchPerformance(el);
+        }
+      },
+      { threshold: 0 }
+    );
+    liveObserver.observe(el);
+
+    /* Cambio de preferencia de movimiento */
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+      if (!event.matches) return;
+
+      observer.disconnect();
+      liveObserver.disconnect();
+
+      el.dataset.motion = 'off';
+      el.classList.remove('motion-ready');
+      el.classList.add('is-active');
+      elements.forEach((e) => e.classList.add('is-visible'));
+    });
+  });
+};
+
+document.addEventListener('astro:page-load', initHowSection);
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHowSection, { once: true });
+} else {
+  initHowSection();
+}
+</script>

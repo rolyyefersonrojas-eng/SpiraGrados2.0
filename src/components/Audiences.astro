@@ -1,0 +1,138 @@
+---
+import { Icon } from 'astro-icon/components';
+
+// Ruta base para GitHub Pages (siempre termina en "/")
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const img = (file: string) => `${base}images/${file}`;
+
+const areas = [
+  {
+    label: 'Grados y títulos',
+    icon: 'lucide:file-badge',
+    message: 'Prepare cada sesión de consejo en horas, no en semanas.',
+    image: img('01-grados-y-titulos.jpg')
+  },
+  {
+    label: 'Responsable SUNEDU',
+    icon: 'lucide:chart-no-axes-combined',
+    message: 'Sus reportes listos, sin volver a digitar la información.',
+    image: img('02-reportes-administrativos.jpg')
+  },
+  {
+    label: 'Autoridades y Sec. Gral.',
+    icon: 'lucide:pen-tool',
+    message: 'Firme toda una sesión en minutos, sabiendo exactamente qué firma.',
+    image: img('03-autoridades-secretaria.jpg')
+  },
+  {
+    label: 'Oficina de TI',
+    icon: 'lucide:server',
+    message: 'Una solución segura, con respaldos y soporte, que se adapta a la infraestructura de la universidad.',
+    image: img('04-soporte-ti.jpg')
+  }
+];
+---
+
+<section id="para-cada-area" class="areas" aria-labelledby="areas-titulo" data-areas>
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Para cada área</p>
+      <h2 id="areas-titulo">Un sistema que entiende <span>el trabajo de cada área</span></h2>
+    </header>
+
+    <div class="cards">
+      {areas.map((a, i) => (
+        <button type="button" class="card" aria-expanded={i === 0 ? 'true' : 'false'}>
+          <img src={a.image} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+          <span class="shade" aria-hidden="true"></span>
+          <span class="content">
+            <span class="icon" aria-hidden="true"><Icon name={a.icon} /></span>
+            <span class="label">{a.label}</span>
+            <span class="message">{a.message}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .areas {
+    --navy: var(--color-navy, #0E1E3D);
+    --brand: var(--color-brand, #0B6EDA);
+    --grados: var(--color-grados, #4F46E5);
+    background: var(--color-bg, #F3F8FF);
+    padding: 3rem 1rem;
+  }
+  .areas *, .areas *::before, .areas *::after { box-sizing: border-box; }
+  .wrap { max-width: 72rem; margin: 0 auto; }
+
+  .head { text-align: center; margin-bottom: 1.5rem; }
+  .eyebrow { margin: 0 0 .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--brand); }
+  h2 { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+  h2 span { color: var(--grados); }
+
+  .cards { display: flex; gap: .75rem; height: clamp(22rem, calc(100svh - 16rem), 30rem); }
+
+  .card {
+    position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
+    padding: 0; border: 0; border-radius: 1.5rem; background: var(--navy);
+    color: #fff; font: inherit; text-align: left; cursor: pointer;
+    transition: flex-grow .5s cubic-bezier(.22, 1, .36, 1);
+  }
+  .card[aria-expanded='true'] { flex-grow: 4; cursor: default; }
+  .card:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+  img, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { object-fit: cover; }
+  .shade { background: linear-gradient(to top, rgb(14 30 61 / .95), rgb(55 48 163 / .65) 55%, rgb(11 110 218 / .35)); }
+  .card[aria-expanded='true'] .shade { background: linear-gradient(to top, rgb(14 30 61 / .96) 15%, rgb(14 30 61 / .65) 55%, rgb(14 30 61 / .05)); }
+
+  .content { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.25rem; }
+  .icon { display: flex; padding: .7rem; border-radius: .9rem; font-size: 1.4rem; background: linear-gradient(135deg, var(--brand), var(--grados)); }
+  .label { font-weight: 800; font-size: .95rem; line-height: 1.25; }
+
+  .message { display: none; max-width: 30rem; font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+  .card[aria-expanded='true'] .message { display: block; animation: show .4s .2s ease-out both; }
+  .card[aria-expanded='true'] .content { padding: 2rem; }
+  @keyframes show { from { opacity: 0; transform: translateY(10px); } }
+
+  /* Celular: las tarjetas se apilan */
+  @media (max-width: 767px) {
+    .areas { padding: 2.5rem 1rem; }
+    .cards { flex-direction: column; height: auto; gap: .5rem; }
+    .card { flex: none; height: 4.5rem; border-radius: 1rem; transition: height .35s ease; }
+    .card[aria-expanded='true'] { height: 17rem; }
+    .content { flex-direction: row; flex-wrap: wrap; align-items: center; padding: .85rem 1rem; }
+    .card[aria-expanded='true'] .content { padding: 1.1rem; }
+    .message { flex-basis: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .message { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script>
+  function initAreas() {
+    document.querySelectorAll<HTMLElement>('[data-areas]').forEach((section) => {
+      if (section.dataset.ready) return;
+      section.dataset.ready = 'true';
+
+      const cards = Array.from(section.querySelectorAll<HTMLButtonElement>('.card'));
+      const open = (card: HTMLButtonElement) =>
+        cards.forEach((c) => c.setAttribute('aria-expanded', String(c === card)));
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => open(card));
+        card.addEventListener('focus', () => open(card));
+        card.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') open(card);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initAreas);
+  initAreas();
+</script>
