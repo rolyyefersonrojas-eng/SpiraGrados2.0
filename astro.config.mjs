@@ -6,12 +6,10 @@ import icon from 'astro-icon';
 
 export default defineConfig({
   site: 'https://rolyyefersonrojas-eng.github.io',
-  base: '/SpiraGrados2.0',
-
+  base: '/SpiraGrados2.0/',
   vite: {
     plugins: [tailwindcss()]
   },
-
   integrations: [
     sitemap(),
     icon()
